@@ -7,14 +7,15 @@ import { getAnalytics } from "firebase/analytics";
 import { getDatabase, ref, onValue, push, set } from "firebase/database"; // <-- ADDED THIS!
 
 // --- YOUR FIREBASE CONFIGURATION ---
+// --- YOUR SECURE FIREBASE CONFIGURATION ---
 const firebaseConfig = {
-  apiKey: "AIzaSyA0cpBWJYbeN7cwKu-h-VZg5yKTB3x00b0", 
-  authDomain: "sentripulse.firebaseapp.com",
-  databaseURL: "https://sentripulse-default-rtdb.firebaseio.com/",
-  projectId: "sentripulse",
-  storageBucket: "sentripulse.firebasestorage.app",
-  messagingSenderId: "726711262298",
-  appId: "1:726711262298:web:441ef4e73397579ca04c63"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
 const app = initializeApp(firebaseConfig);
